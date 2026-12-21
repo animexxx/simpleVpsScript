@@ -50,7 +50,7 @@ sudo systemctl start crond
 
 sudo dnf install https://rpms.remirepo.net/enterprise/remi-release-9.rpm -y
 sudo dnf config-manager --set-enabled remi -y
-sudo dnf module enable php:remi-8.3 -y
+sudo dnf module enable php:remi-8.5 -y
 
 # Install Git
 sudo dnf install git -y
@@ -80,7 +80,7 @@ sudo systemctl start nginx
 sudo dnf install php-redis -y
 
 # Install PHP and necessary PHP extensions (mysqlnd talks to the remote DB over VPC)
-sudo dnf install php php-fpm php-zip php-sodium php-bz2 php-opcache php-cli php-mysqlnd php-json php-opcache php-xml php-gd php-mbstring php-mcrypt php-xml -y
+sudo dnf install php php-fpm php-zip php-sodium php-bz2 php-opcache php-cli php-mysqlnd php-json php-xml php-gd php-mbstring -y
 
 # Configure PHP-FPM to work with Nginx
 sudo sed -i 's/^user = apache/user = nginx/g' /etc/php-fpm.d/www.conf
